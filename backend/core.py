@@ -304,7 +304,7 @@ def _post_json(url: str, payload: dict, headers: dict):
         # Resend sits behind Cloudflare, which rejects Python's default User-Agent
         # (error 1010), so always send our own.
         headers={'Content-Type': 'application/json', 'Accept': 'application/json',
-                 'User-Agent': 'Noted/1.0 (+https://notes-six-orcin.vercel.app)', **headers},
+                 'User-Agent': 'Noted/1.0 (+https://tanotes.com)', **headers},
     )
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
