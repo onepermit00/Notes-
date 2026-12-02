@@ -55,7 +55,7 @@ async def root_health():
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', 'http://localhost:3000').split(','),
+    allow_origins=[o.strip().rstrip('/') for o in os.environ.get('CORS_ORIGINS', 'http://localhost:3000').split(',') if o.strip()],
     allow_methods=['*'],
     allow_headers=['*'],
 )
